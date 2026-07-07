@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beautiful Stopwatch</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#4f46e5,#7c3aed,#ec4899);
+        }
+
+        #clock{
+            display:flex;
+            gap:25px;
+            background:rgba(255,255,255,0.12);
+            backdrop-filter:blur(12px);
+            padding:40px;
+            border-radius:25px;
+            box-shadow:0 15px 40px rgba(0,0,0,.3);
+        }
+
+        .time-box{
+            width:150px;
+            height:170px;
+            background:rgba(255,255,255,.15);
+            border-radius:20px;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            color:white;
+            transition:.3s;
+        }
+
+        .time-box:hover{
+            transform:translateY(-8px);
+            background:rgba(255,255,255,.22);
+        }
+
+        .time{
+            font-size:60px;
+            font-weight:bold;
+        }
+
+        .label{
+            margin-top:10px;
+            font-size:18px;
+            letter-spacing:2px;
+            text-transform:uppercase;
+            color:#ddd;
+        }
+
+        @media(max-width:600px){
+            #clock{
+                flex-direction:column;
+                gap:20px;
+            }
+
+            .time-box{
+                width:220px;
+                height:140px;
+            }
+
+            .time{
+                font-size:50px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="clock">
+
+        <div class="time-box">
+            <div id="hrs" class="time">00</div>
+            <div class="label">Hours</div>
+        </div>
+
+        <div class="time-box">
+            <div id="mins" class="time">00</div>
+            <div class="label">Minutes</div>
+        </div>
+
+        <div class="time-box">
+            <div id="sec" class="time">00</div>
+            <div class="label">Seconds</div>
+        </div>
+
+    </div>
+
+</body>
+
+<script>
+    let hours = 0;
+    let minutes = 0;
+    let seconds = 0;
+
+    function updateDisplay() {
+        hrs.innerText = String(hours).padStart(2, "0");
+        mins.innerText = String(minutes).padStart(2, "0");
+        sec.innerText = String(seconds).padStart(2, "0");
+    }
+
+    updateDisplay();
+
+    setInterval(() => {
+        seconds++;
+
+        if (seconds === 60) {
+            seconds = 0;
+            minutes++;
+        }
+
+        if (minutes === 60) {
+            minutes = 0;
+            hours++;
+        }
+
+        updateDisplay();
+    }, 1000);
+</script>
+
+</html>
